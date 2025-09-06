@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team Heartless</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#030003;color:#00ffea;padding:30px;display:flex;align-items:center;justify-content:center;height:100vh}
+.container{width:420px;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.4));border-radius:12px;padding:20px;border:1px solid rgba(0,255,234,0.08);box-shadow:0 10px 40px rgba(0,0,0,0.7)}
+.logo{font-weight:700;font-size:20px;color:#00ffea;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+h2{margin:6px 0 12px 0;color:#b8fff6}
+.input,button{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,255,234,0.06);font-size:15px;background:transparent;color:#00ffea;box-sizing:border-box}
+button{background:linear-gradient(90deg,#ff00d4,#00ffea);color:#000;border:none;margin-top:12px;font-weight:800;cursor:pointer}
+.result{background:rgba(0,0,0,0.35);padding:12px;border-radius:8px;margin-top:12px;color:#b8fff6;font-size:14px}
+.small{font-size:12px;color:#9ef7ea;margin-top:6px}
+.plan-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(0, 255, 234, 0.12);
+  color: #00ffd9;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+  border: 1px solid rgba(0,255,234,0.18);
+}
+@media (max-width:480px){
+  .container{width:92%;padding:16px}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">⚡ <strong>Team Heartless</strong></div>
+    <h2>7 Step 3X Plan Calculator</h2>
+    <input id="amount" class="input" type="number" min="1" step="1" placeholder="Enter your total amount (e.g. 11000)">
+    <button onclick="calculatePlan('amount','result')">Generate Plan</button>
+    <div id="result" class="result" aria-live="polite"></div>
+  </div>
+
+<script>
+function calculatePlan(inputId, resultId) {
+  const total = parseFloat(document.getElementById(inputId).value);
+  const resultEl = document.getElementById(resultId);
+
+  if (isNaN(total) || total <= 0) {
+    alert("Please enter a valid amount greater than 0");
+    return;
+  }
+
+  // 3x 7-step plan
+  const r = 3, n = 7;
+  const ratioSum = (Math.pow(r, n) - 1) / (r - 1);
+  let start = Math.floor(total / ratioSum);
+  if (start < 1) start = 1;
+
+  const steps = [];
+  let cur = start;
+  for (let i = 0; i < n; i++) {
+    steps.push(cur);
+    cur *= r;
+  }
+
+  const planTotal = steps.reduce((a,b)=>a+b,0);
+
+  let html = `<h3>Total Entered: Rs ${total.toLocaleString()}</h3>`;
+  html += `<h3>Your 7 Step Plan:</h3><ol style="padding-left:18px;margin:6px 0">`;
+  steps.forEach((amt, idx) => {
+    html += `<li style="margin:6px 0">Step ${idx+1}: Rs ${amt.toLocaleString()}</li>`;
+  });
+  html += `</ol>`;
+
+  // ✅ Box shows total plan required
+  html += `<div class="plan-box">Your plan requires Rs ${planTotal.toLocaleString()}</div>`;
+
+  html += `<div class="small">Note: Starting value rounded down to fit total approximately.</div>`;
+
+  resultEl.innerHTML = html;
+}
+</script>
+</body>
+</html>
